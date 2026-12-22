@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ASRS fleet monitor</title>
+<meta name="claude:search" content="A digital twin and fleet monitor for small warehouse robots, running in the browser. A live 3D warehouse shows robots driving narrow aisles, pulling totes, picking items with an arm and handing bins to a conveyor. Viewers send robots to slots, change fleet size, order rate and control policy, and watch each robot's activity, cameras and throughput.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&display=swap">
+  <script type="module" crossorigin src="./assets/index-wMA12fy2.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CzTPqrTg.css">
+</head>
+<body>
+<main>
+  <section class="stage" id="stage" aria-label="3D view of the warehouse">
+    <canvas id="view"></canvas>
+    <div id="tags"></div>
+    <div class="bar">
+      <h1>ASRS fleet monitor</h1>
+      <div class="tools">
+        <label id="cover-switch" hidden><input type="checkbox" id="covers"> Body covers</label>
+        <div class="seg" role="group" aria-label="Camera">
+          <button data-view="overview" aria-pressed="true">Overview</button>
+          <button data-view="follow" aria-pressed="false">Follow</button>
+          <button data-view="top" aria-pressed="false">Top</button>
+        </div>
+      </div>
+    </div>
+    <div class="feeds">
+      <figure><div class="feed" id="feed-top"></div><figcaption>Top camera</figcaption></figure>
+      <figure><div class="feed" id="feed-wrist"></div><figcaption>Wrist camera</figcaption></figure>
+    </div>
+    <p class="cover" id="cover" role="status">Loading the warehouse</p>
+  </section>
+
+  <section class="time" aria-label="What each robot has been doing">
+    <div class="play">
+      <button id="play">Pause</button>
+      <div class="seg" role="group" aria-label="Playback speed">
+        <button data-speed="1" aria-pressed="false">1×</button>
+        <button data-speed="4" aria-pressed="true">4×</button>
+        <button data-speed="16" aria-pressed="false">16×</button>
+      </div>
+      <ul class="key"><li class="k-driving">Driving</li><li class="k-handling">Handling</li><li class="k-waiting">Waiting</li><li class="k-idle">Idle</li></ul>
+      <output id="clock"></output>
+    </div>
+    <div class="lanes" id="lanes"><canvas role="img" aria-label="Robot activity over the last ten minutes"></canvas><div class="tip" hidden></div></div>
+  </section>
+
+  <aside>
+    <section class="now">
+      <p>Orders per hour</p>
+      <h2 id="per-hour">0</h2>
+      <dl class="reads" id="fleet-reads"></dl>
+    </section>
+    <section>
+      <h3>Shift</h3>
+      <div class="field"><span id="policy-label">Control</span>
+        <div class="seg" role="group" aria-labelledby="policy-label">
+          <button data-policy="fleet" aria-pressed="true">Fleet policy</button>
+          <button data-policy="baseline" aria-pressed="false">Baseline</button>
+        </div></div>
+      <div class="field"><span id="layout-label">Warehouse</span><div class="seg" id="layouts" role="group" aria-labelledby="layout-label"></div></div>
+      <label class="field"><span>Robots</span><input type="range" id="count" min="1" max="10" value="6"><output id="count-value"></output></label>
+      <label class="field"><span>New orders</span><input type="range" id="rate" min="0" max="300" step="10" value="120"><output id="rate-value"></output></label>
+    </section>
+    <section>
+      <h3>Robots</h3>
+      <ul class="robots" id="robots"></ul>
+    </section>
+    <section>
+      <h3 id="chosen">Robot 1</h3>
+      <dl class="reads" id="reads"></dl>
+      <div id="meters"></div>
+    </section>
+    <section>
+      <h3>Slots</h3>
+      <p class="hint">Click a stocked slot, here or in the 3D view, to order its item. Click it again to cancel.</p>
+      <div class="seg wrap" id="aisles" role="group" aria-label="Aisle"></div>
+      <div id="slots"></div>
+      <ul class="key"><li class="k-stocked">Stocked</li><li class="k-ordered">Ordered</li><li class="k-active">Robot here</li><li class="k-empty">Empty</li></ul>
+    </section>
+    <section>
+      <h3>Log</h3>
+      <ol class="log" id="log"></ol>
+    </section>
+    <section id="bench" hidden>
+      <h3 id="bench-title"></h3>
+      <p class="hint" id="bench-note"></p>
+      <div id="bench-chart"></div>
+    </section>
+    <details>
+      <summary>How true this twin is</summary>
+      <p>This is a simulation. It is not connected to a real robot, and the orders are generated.</p>
+      <p>Handling at the racks and stations replays motion recorded from the robot's own mission code. Compared with 8 logged Isaac Sim runs of the same orders, the robot stands within 2.2 mm at every logged event and every stage takes the same time within 1 second.</p>
+      <p>Driving and traffic come from the fleet controller, at the real robot's speed limits. Slipping, failed grasps, sensor errors and batteries are not modelled.</p>
+    </details>
+  </aside>
+</main>
+</body>
+</html>
