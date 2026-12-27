@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ASRS command center</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/lab-D2Cc1qbM.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/twin-C7qARs-t.js">
+  <link rel="stylesheet" crossorigin href="./assets/twin-BNZAH8nl.css">
+  <link rel="stylesheet" crossorigin href="./assets/lab-2er0Vc7w.css">
+</head>
+<body>
+<main class="lab">
+  <section class="stage" id="stage" aria-label="3D view of the lab">
+    <canvas id="view"></canvas>
+    <div id="tags"></div>
+    <div class="bar">
+      <h1>ASRS command center</h1>
+      <div class="tools">
+        <label id="cover-switch" hidden><input type="checkbox" id="covers"> Body covers</label>
+        <div class="seg" role="group" aria-label="Camera">
+          <button data-view="overview" aria-pressed="true">Overview</button>
+          <button data-view="follow" aria-pressed="false">Follow</button>
+          <button data-view="top" aria-pressed="false">Top</button>
+        </div>
+      </div>
+    </div>
+    <div class="feeds">
+      <figure><div class="feed" id="feed-top"></div><figcaption>Top camera</figcaption></figure>
+      <figure><div class="feed" id="feed-wrist"></div><figcaption>Wrist camera</figcaption></figure>
+    </div>
+    <p class="placing" id="placing" role="status" hidden></p>
+    <p class="cover" id="cover" role="status">Loading the lab</p>
+  </section>
+
+  <section class="senses" aria-label="What the robot senses">
+    <figure class="map"><figcaption>Lidar and map <i class="key-spot"></i><small>Remembered</small></figcaption><canvas id="map" role="img" aria-label="Lidar points on the map of the room"></canvas></figure>
+    <figure class="wide"><figcaption>Weight on the fork <output id="grams"></output></figcaption>
+      <div class="plot" id="weight"><canvas role="img" aria-label="Weight on the fork over the last two minutes"></canvas><div class="tip" hidden></div></div></figure>
+    <figure><figcaption>Item found</figcaption><div class="photo"><img id="photo" alt="The tote from above with the found item outlined" hidden><p id="no-photo">No picture yet</p></div></figure>
+  </section>
+
+  <aside>
+    <section class="now">
+      <p id="mode">Robot</p>
+      <h2 id="doing" role="status">Connecting</h2>
+      <p id="trouble" role="alert" hidden></p>
+      <div class="act">
+        <button id="stop" class="stop">Stop</button>
+        <button id="collected" class="go" hidden>Item taken</button>
+        <button id="clear-way" class="go" hidden title="Look first: the robot cannot see its right side">The way is clear</button>
+        <button id="reset" hidden>Reset</button>
+      </div>
+    </section>
+    <section class="in-page" hidden>
+      <div class="field"><span id="place-label">Place</span><div class="seg" role="group" aria-labelledby="place-label">
+        <a href="./lab.html" aria-current="page">Lab, 1 rack</a><a href="./index.html">Hall, 30 racks</a></div></div>
+      <div class="field"><span id="speed-label">Speed</span><div class="seg" role="group" aria-labelledby="speed-label">
+        <button data-speed="1" aria-pressed="true">1×</button><button data-speed="2" aria-pressed="false">2×</button><button data-speed="4" aria-pressed="false">4×</button></div></div>
+    </section>
+    <section>
+      <h3>Pick an item</h3>
+      <div class="rack" id="rack"></div>
+    </section>
+    <section>
+      <h3>Orders</h3>
+      <ol class="orders" id="orders"></ol>
+      <p class="hint" id="no-orders">No orders yet. Click a square of the rack to send the robot.</p>
+    </section>
+    <section>
+      <h3>Checks</h3>
+      <dl class="reads" id="reads"></dl>
+      <div class="line"><span id="line-label">Line sensor</span><div id="cells" role="img" aria-labelledby="line-label"></div></div>
+    </section>
+    <section id="simulation" hidden>
+      <h3>Simulation</h3>
+      <div class="act">
+        <button id="put-box" aria-pressed="false">Put a box down</button>
+        <button id="clear">Clear the floor</button>
+      </div>
+      <div class="act">
+        <button id="restock">Refill the rack</button>
+      </div>
+      <p class="hint" id="off"></p>
+    </section>
+    <section>
+      <h3>Log</h3>
+      <ol class="log" id="log"></ol>
+    </section>
+    <details class="in-page" hidden>
+      <summary>How true this twin is</summary>
+      <p>The robot's own control code runs in this page: it finds its place with a lidar, follows the tape, plans round boxes, sees the item with its top camera and weighs the tote before and after.</p>
+      <p>The room, the motors and the sensors are simulated, with the errors real ones are expected to have. None of it has been measured on the real robot yet.</p>
+    </details>
+  </aside>
+</main>
+</body>
+</html>
