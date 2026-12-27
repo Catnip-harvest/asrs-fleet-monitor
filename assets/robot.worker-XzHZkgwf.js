@@ -1228,6 +1228,7 @@ def of_truth(base, body):
     return dict(
         pose=[round(float(v), 4) for v in (x - back * np.cos(yaw), y - back * np.sin(yaw), yaw)], faults=body.faults[-3:],
         obstacles=[[round(v, 3) for v in thing] for thing in base.obstacles],
+        clutter=[[round(float(v), 3) for v in (*thing.min(0), *thing.max(0))] for thing in base.clutter.reshape(-1, 8, 2)],
         items={k: [i['on'], round(float(i['x']), 4), round(float(i['y']), 4), round(float(i['turn']), 3)] for k, i in body.items.items()})
 
 
